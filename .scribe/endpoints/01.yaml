@@ -1,0 +1,489 @@
+name: 'Foydalanuvchilar (Admin)'
+description: |-
+
+  Foydalanuvchilarni boshqarish — ro'yxat, rol o'zgartirish, holat o'zgartirish.
+  Faqat admin huquqiga ega foydalanuvchilar uchun (assignable endpointidan tashqari).
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/users/assignable
+    metadata:
+      custom: []
+      groupName: 'Foydalanuvchilar (Admin)'
+      groupDescription: |-
+
+        Foydalanuvchilarni boshqarish — ro'yxat, rol o'zgartirish, holat o'zgartirish.
+        Faqat admin huquqiga ega foydalanuvchilar uchun (assignable endpointidan tashqari).
+      subgroup: ''
+      subgroupDescription: ''
+      title: "Tayinlash mumkin bo'lgan foydalanuvchilar"
+      description: "Faol va roli bor foydalanuvchilar ro'yxati — vazifaga tayinlash uchun dropdown. Admin va manager uchun."
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters:
+      search:
+        custom: []
+        name: search
+        description: "Foydalanuvchi nomi yoki email bo'yicha qidirish."
+        required: false
+        example: john
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanQueryParameters:
+      search: john
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+            "success": true,
+            "data": [
+              {
+                "id": 3,
+                "username": "john_doe",
+                "email": "john@company.com",
+                "role": "user",
+                "status": "active",
+                "avatar_initial": "J",
+                "created_at": "2024-01-28T10:00:00.000000Z"
+              },
+              {
+                "id": 5,
+                "username": "bob",
+                "email": "bob@company.com",
+                "role": "user",
+                "status": "active",
+                "avatar_initial": "B",
+                "created_at": "2024-01-28T10:00:00.000000Z"
+              }
+            ]
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/users
+    metadata:
+      custom: []
+      groupName: 'Foydalanuvchilar (Admin)'
+      groupDescription: |-
+
+        Foydalanuvchilarni boshqarish — ro'yxat, rol o'zgartirish, holat o'zgartirish.
+        Faqat admin huquqiga ega foydalanuvchilar uchun (assignable endpointidan tashqari).
+      subgroup: ''
+      subgroupDescription: ''
+      title: "Foydalanuvchilar ro'yxati"
+      description: "Barcha foydalanuvchilar ro'yxatini qaytaradi. Faqat admin uchun."
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters:
+      search:
+        custom: []
+        name: search
+        description: "Foydalanuvchi nomi yoki email bo'yicha qidirish."
+        required: false
+        example: john
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      role:
+        custom: []
+        name: role
+        description: "Rol bo'yicha filter."
+        required: false
+        example: user
+        type: string
+        enumValues:
+          - '`admin`'
+          - '`manager`'
+          - '`user`'
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      status:
+        custom: []
+        name: status
+        description: "Holat bo'yicha filter."
+        required: false
+        example: active
+        type: string
+        enumValues:
+          - '`active`'
+          - '`pending`'
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanQueryParameters:
+      search: john
+      role: user
+      status: active
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+            "success": true,
+            "data": [
+              {
+                "id": 1,
+                "username": "admin",
+                "email": "admin@company.com",
+                "role": "admin",
+                "status": "active",
+                "avatar_initial": "A",
+                "created_at": "2024-01-28T10:00:00.000000Z"
+              }
+            ],
+            "meta": {
+              "total_users": 5,
+              "active_users": 4,
+              "pending_approval": 1
+            }
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/users/{user_id}'
+    metadata:
+      custom: []
+      groupName: 'Foydalanuvchilar (Admin)'
+      groupDescription: |-
+
+        Foydalanuvchilarni boshqarish — ro'yxat, rol o'zgartirish, holat o'zgartirish.
+        Faqat admin huquqiga ega foydalanuvchilar uchun (assignable endpointidan tashqari).
+      subgroup: ''
+      subgroupDescription: ''
+      title: "Foydalanuvchini ko'rish"
+      description: "Foydalanuvchi ma'lumotlarini qaytaradi. Faqat admin uchun."
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      user_id:
+        custom: []
+        name: user_id
+        description: 'The ID of the user.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      user:
+        custom: []
+        name: user
+        description: 'Foydalanuvchi IDsi.'
+        required: true
+        example: 3
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      user_id: 1
+      user: 3
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+            "success": true,
+            "data": {
+              "id": 3,
+              "username": "john_doe",
+              "email": "john@company.com",
+              "role": "user",
+              "status": "active",
+              "avatar_initial": "J",
+              "created_at": "2024-01-28T10:00:00.000000Z"
+            }
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PATCH
+    uri: 'api/users/{user_id}/role'
+    metadata:
+      custom: []
+      groupName: 'Foydalanuvchilar (Admin)'
+      groupDescription: |-
+
+        Foydalanuvchilarni boshqarish — ro'yxat, rol o'zgartirish, holat o'zgartirish.
+        Faqat admin huquqiga ega foydalanuvchilar uchun (assignable endpointidan tashqari).
+      subgroup: ''
+      subgroupDescription: ''
+      title: "Foydalanuvchi rolini o'zgartirish"
+      description: "Foydalanuvchiga yangi rol tayinlaydi. Faqat admin uchun. O'z rolini o'zgartira olmaydi."
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      user_id:
+        custom: []
+        name: user_id
+        description: 'The ID of the user.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      user:
+        custom: []
+        name: user
+        description: 'Foydalanuvchi IDsi.'
+        required: true
+        example: 4
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      user_id: 1
+      user: 4
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      role:
+        custom: []
+        name: role
+        description: 'Yangi rol.'
+        required: false
+        example: user
+        type: string
+        enumValues:
+          - '`admin`'
+          - '`manager`'
+          - '`user`'
+          - '`null` (rolni olib tashlash)'
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      role: user
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+            "success": true,
+            "data": {
+              "id": 4,
+              "username": "jane_smith",
+              "email": "jane@company.com",
+              "role": "user",
+              "status": "pending",
+              "avatar_initial": "J",
+              "created_at": "2024-01-28T10:00:00.000000Z"
+            },
+            "message": "Foydalanuvchi roli yangilandi."
+          }
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 403
+        content: |-
+          {
+            "success": false,
+            "error": {
+              "code": "FORBIDDEN",
+              "message": "O'z rolingizni o'zgartira olmaysiz."
+            }
+          }
+        headers: []
+        description: "O'z rolini o'zgartirish"
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PATCH
+    uri: 'api/users/{user_id}/status'
+    metadata:
+      custom: []
+      groupName: 'Foydalanuvchilar (Admin)'
+      groupDescription: |-
+
+        Foydalanuvchilarni boshqarish — ro'yxat, rol o'zgartirish, holat o'zgartirish.
+        Faqat admin huquqiga ega foydalanuvchilar uchun (assignable endpointidan tashqari).
+      subgroup: ''
+      subgroupDescription: ''
+      title: "Foydalanuvchi holatini o'zgartirish"
+      description: |-
+        Foydalanuvchi holatini o'zgartiradi (active/pending). Faqat admin uchun. O'z holatini o'zgartira olmaydi.
+        Faollashtirish uchun avval rol tayinlangan bo'lishi shart.
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      user_id:
+        custom: []
+        name: user_id
+        description: 'The ID of the user.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      user:
+        custom: []
+        name: user
+        description: 'Foydalanuvchi IDsi.'
+        required: true
+        example: 4
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      user_id: 1
+      user: 4
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      status:
+        custom: []
+        name: status
+        description: 'Yangi holat.'
+        required: true
+        example: active
+        type: string
+        enumValues:
+          - '`active`'
+          - '`pending`'
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      status: active
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+            "success": true,
+            "data": {
+              "id": 4,
+              "username": "jane_smith",
+              "email": "jane@company.com",
+              "role": "user",
+              "status": "active",
+              "avatar_initial": "J",
+              "created_at": "2024-01-28T10:00:00.000000Z"
+            },
+            "message": "Foydalanuvchi holati yangilandi."
+          }
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 400
+        content: |-
+          {
+            "success": false,
+            "error": {
+              "code": "VALIDATION_ERROR",
+              "message": "Foydalanuvchiga avval rol tayinlash kerak."
+            }
+          }
+        headers: []
+        description: 'Rol tayinlanmagan'
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null

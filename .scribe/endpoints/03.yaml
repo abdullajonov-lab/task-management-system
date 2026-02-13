@@ -1,0 +1,773 @@
+name: Vazifalar
+description: |-
+
+  Vazifalarni yaratish, ko'rish, tahrirlash va o'chirish.
+  Regular user faqat o'ziga tayinlangan vazifalarni ko'radi.
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/tasks
+    metadata:
+      custom: []
+      groupName: Vazifalar
+      groupDescription: |-
+
+        Vazifalarni yaratish, ko'rish, tahrirlash va o'chirish.
+        Regular user faqat o'ziga tayinlangan vazifalarni ko'radi.
+      subgroup: ''
+      subgroupDescription: ''
+      title: "Vazifalar ro'yxati"
+      description: "Rollarga qarab filtrlanadi: user faqat o'ziga tayinlangan vazifalarni ko'radi, admin/manager barchasini ko'radi."
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters:
+      status:
+        custom: []
+        name: status
+        description: "Holat bo'yicha filter."
+        required: false
+        example: pending
+        type: string
+        enumValues:
+          - '`pending`'
+          - '`in_progress`'
+          - '`done`'
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      assignee_id:
+        custom: []
+        name: assignee_id
+        description: "Tayinlangan shaxs IDsi bo'yicha filter."
+        required: false
+        example: 3
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      search:
+        custom: []
+        name: search
+        description: 'Sarlavha va tavsifda qidirish.'
+        required: false
+        example: authentication
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanQueryParameters:
+      status: pending
+      assignee_id: 3
+      search: authentication
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+            "success": true,
+            "data": [
+              {
+                "id": 1,
+                "title": "Implement user authentication",
+                "description": "Add JWT-based authentication with refresh tokens",
+                "status": "done",
+                "due_date": "2024-02-06",
+                "assignee": {
+                  "id": 3,
+                  "username": "john_doe",
+                  "role": "user",
+                  "avatar_initial": "J"
+                },
+                "creator": {
+                  "id": 2,
+                  "username": "manager1"
+                },
+                "created_at": "2024-01-28T10:00:00.000000Z",
+                "updated_at": "2024-01-28T10:00:00.000000Z"
+              }
+            ],
+            "meta": {
+              "total": 5,
+              "pending": 2,
+              "in_progress": 2,
+              "done": 1
+            }
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/tasks
+    metadata:
+      custom: []
+      groupName: Vazifalar
+      groupDescription: |-
+
+        Vazifalarni yaratish, ko'rish, tahrirlash va o'chirish.
+        Regular user faqat o'ziga tayinlangan vazifalarni ko'radi.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Vazifa yaratish'
+      description: 'Yangi vazifa yaratadi. Faqat admin va manager uchun.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      title:
+        custom: []
+        name: title
+        description: 'Vazifa nomi. Max 500 belgi.'
+        required: true
+        example: 'API endpointlarini yozish'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      description:
+        custom: []
+        name: description
+        description: 'Vazifa tavsifi.'
+        required: true
+        example: 'REST API endpointlarini OpenAPI spetsifikatsiyasi bilan hujjatlashtirish'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      assignee_id:
+        custom: []
+        name: assignee_id
+        description: 'Tayinlanadigan foydalanuvchi IDsi.'
+        required: false
+        example: 3
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+      status:
+        custom: []
+        name: status
+        description: "Boshlang'ich holat."
+        required: false
+        example: pending
+        type: string
+        enumValues:
+          - '`pending`'
+          - '`in_progress`'
+          - '`done`. Default: `pending`'
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+      due_date:
+        custom: []
+        name: due_date
+        description: 'Tugash sanasi. Format: `Y-m-d`.'
+        required: false
+        example: '2024-03-15'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      title: 'API endpointlarini yozish'
+      description: 'REST API endpointlarini OpenAPI spetsifikatsiyasi bilan hujjatlashtirish'
+      assignee_id: 3
+      status: pending
+      due_date: '2024-03-15'
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 201
+        content: |-
+          {
+            "success": true,
+            "data": {
+              "id": 6,
+              "title": "API endpointlarini yozish",
+              "description": "REST API endpointlarini OpenAPI spetsifikatsiyasi bilan hujjatlashtirish",
+              "status": "pending",
+              "due_date": "2024-03-15",
+              "assignee": {
+                "id": 3,
+                "username": "john_doe",
+                "role": "user",
+                "avatar_initial": "J"
+              },
+              "creator": {
+                "id": 1,
+                "username": "admin"
+              },
+              "created_at": "2024-02-10T12:00:00.000000Z",
+              "updated_at": "2024-02-10T12:00:00.000000Z"
+            },
+            "message": "Vazifa muvaffaqiyatli yaratildi."
+          }
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 403
+        content: |-
+          {
+            "success": false,
+            "error": {
+              "code": "FORBIDDEN",
+              "message": "Bu amalni bajarishga ruxsat yo'q."
+            }
+          }
+        headers: []
+        description: "Ruxsat yo'q"
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/tasks/{task_id}'
+    metadata:
+      custom: []
+      groupName: Vazifalar
+      groupDescription: |-
+
+        Vazifalarni yaratish, ko'rish, tahrirlash va o'chirish.
+        Regular user faqat o'ziga tayinlangan vazifalarni ko'radi.
+      subgroup: ''
+      subgroupDescription: ''
+      title: "Vazifani ko'rish"
+      description: "Vazifa to'liq ma'lumotlarini izohlar va tarix bilan qaytaradi. User faqat o'ziga tayinlangan vazifani ko'ra oladi."
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      task_id:
+        custom: []
+        name: task_id
+        description: 'The ID of the task.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      task:
+        custom: []
+        name: task
+        description: 'Vazifa IDsi.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      task_id: 1
+      task: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+            "success": true,
+            "data": {
+              "id": 1,
+              "title": "Implement user authentication",
+              "description": "Add JWT-based authentication with refresh tokens",
+              "status": "done",
+              "due_date": "2024-02-06",
+              "assignee": {"id": 3, "username": "john_doe", "role": "user", "avatar_initial": "J"},
+              "creator": {"id": 2, "username": "manager1"},
+              "comments": [],
+              "history": [
+                {
+                  "id": 1,
+                  "action": "created",
+                  "field": null,
+                  "old_value": null,
+                  "new_value": null,
+                  "user": {"id": 2, "username": "manager1"},
+                  "created_at": "2024-01-28T10:00:00.000000Z"
+                }
+              ],
+              "created_at": "2024-01-28T10:00:00.000000Z",
+              "updated_at": "2024-01-28T10:00:00.000000Z"
+            }
+          }
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 403
+        content: |-
+          {
+            "success": false,
+            "error": {
+              "code": "FORBIDDEN",
+              "message": "Bu vazifani ko'rish huquqingiz yo'q."
+            }
+          }
+        headers: []
+        description: "Ruxsat yo'q"
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PUT
+    uri: 'api/tasks/{task_id}'
+    metadata:
+      custom: []
+      groupName: Vazifalar
+      groupDescription: |-
+
+        Vazifalarni yaratish, ko'rish, tahrirlash va o'chirish.
+        Regular user faqat o'ziga tayinlangan vazifalarni ko'radi.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Vazifani yangilash'
+      description: |-
+        Admin/Manager barcha maydonlarni yangilashi mumkin. User faqat o'ziga tayinlangan vazifaning statusini o'zgartira oladi.
+        O'zgarishlar tarixda `old_value` va `new_value` bilan saqlanadi.
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      task_id:
+        custom: []
+        name: task_id
+        description: 'The ID of the task.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      task:
+        custom: []
+        name: task
+        description: 'Vazifa IDsi.'
+        required: true
+        example: 2
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      task_id: 1
+      task: 2
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      title:
+        custom: []
+        name: title
+        description: 'Vazifa nomi (admin/manager). Max 500.'
+        required: false
+        example: 'Yangilangan sarlavha'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      description:
+        custom: []
+        name: description
+        description: 'Vazifa tavsifi (admin/manager).'
+        required: false
+        example: 'Yangilangan tavsif'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      status:
+        custom: []
+        name: status
+        description: Holat.
+        required: false
+        example: in_progress
+        type: string
+        enumValues:
+          - '`pending`'
+          - '`in_progress`'
+          - '`done`'
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+      due_date:
+        custom: []
+        name: due_date
+        description: 'Tugash sanasi (admin/manager). Format: `Y-m-d`.'
+        required: false
+        example: '2024-03-20'
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      title: 'Yangilangan sarlavha'
+      description: 'Yangilangan tavsif'
+      status: in_progress
+      due_date: '2024-03-20'
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+            "success": true,
+            "data": {
+              "id": 2,
+              "title": "Yangilangan sarlavha",
+              "status": "in_progress",
+              "due_date": "2024-03-20"
+            },
+            "message": "Vazifa muvaffaqiyatli yangilandi."
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/tasks/{task_id}'
+    metadata:
+      custom: []
+      groupName: Vazifalar
+      groupDescription: |-
+
+        Vazifalarni yaratish, ko'rish, tahrirlash va o'chirish.
+        Regular user faqat o'ziga tayinlangan vazifalarni ko'radi.
+      subgroup: ''
+      subgroupDescription: ''
+      title: "Vazifani o'chirish"
+      description: "Vazifani o'chiradi. Faqat admin va manager uchun."
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      task_id:
+        custom: []
+        name: task_id
+        description: 'The ID of the task.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      task:
+        custom: []
+        name: task
+        description: 'Vazifa IDsi.'
+        required: true
+        example: 5
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      task_id: 1
+      task: 5
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+            "success": true,
+            "message": "Vazifa muvaffaqiyatli o'chirildi."
+          }
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 403
+        content: |-
+          {
+            "success": false,
+            "error": {
+              "code": "FORBIDDEN",
+              "message": "Bu vazifani o'chirish huquqingiz yo'q."
+            }
+          }
+        headers: []
+        description: "Ruxsat yo'q"
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PATCH
+    uri: 'api/tasks/{task_id}/assign'
+    metadata:
+      custom: []
+      groupName: Vazifalar
+      groupDescription: |-
+
+        Vazifalarni yaratish, ko'rish, tahrirlash va o'chirish.
+        Regular user faqat o'ziga tayinlangan vazifalarni ko'radi.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Foydalanuvchini tayinlash'
+      description: |-
+        Vazifaga foydalanuvchi biriktiradi. Faqat admin va manager uchun.
+        Tarixda `assigned` action sifatida saqlanadi.
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      task_id:
+        custom: []
+        name: task_id
+        description: 'The ID of the task.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      task:
+        custom: []
+        name: task
+        description: 'Vazifa IDsi.'
+        required: true
+        example: 4
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      task_id: 1
+      task: 4
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      assignee_id:
+        custom: []
+        name: assignee_id
+        description: 'Tayinlanadigan foydalanuvchi IDsi.'
+        required: true
+        example: 3
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      assignee_id: 3
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+            "success": true,
+            "data": {
+              "id": 4,
+              "title": "Write API documentation",
+              "assignee": {
+                "id": 3,
+                "username": "john_doe",
+                "role": "user",
+                "avatar_initial": "J"
+              }
+            },
+            "message": "Foydalanuvchi vazifaga biriktirildi."
+          }
+        headers: []
+        description: ''
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PATCH
+    uri: 'api/tasks/{task_id}/unassign'
+    metadata:
+      custom: []
+      groupName: Vazifalar
+      groupDescription: |-
+
+        Vazifalarni yaratish, ko'rish, tahrirlash va o'chirish.
+        Regular user faqat o'ziga tayinlangan vazifalarni ko'radi.
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Foydalanuvchini olib tashlash'
+      description: |-
+        Vazifadan tayinlangan foydalanuvchini olib tashlaydi. Faqat admin va manager uchun.
+        Tarixda `unassigned` action sifatida saqlanadi.
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      task_id:
+        custom: []
+        name: task_id
+        description: 'The ID of the task.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      task:
+        custom: []
+        name: task
+        description: 'Vazifa IDsi.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      task_id: 1
+      task: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: |-
+          {
+            "success": true,
+            "data": {
+              "id": 1,
+              "title": "Implement user authentication",
+              "assignee": null
+            },
+            "message": "Foydalanuvchi vazifadan olib tashlandi."
+          }
+        headers: []
+        description: ''
+      -
+        custom: []
+        status: 400
+        content: |-
+          {
+            "success": false,
+            "error": {
+              "code": "VALIDATION_ERROR",
+              "message": "Bu vazifaga foydalanuvchi biriktirilmagan."
+            }
+          }
+        headers: []
+        description: "Tayinlangan shaxs yo'q"
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
